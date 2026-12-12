@@ -160,10 +160,33 @@
   :global(#news-track) {
     --news-card-w: calc(100vw - 32px);
     --news-card-gap: 16px;
-    --news-card-h: 280px;
+    --news-card-h: 400px;
   }
 
-  :global(#news .card > h3) {
+  :global(#news .card:has(.card-image)) {
+    background: #0B2B57;
+  }
+
+  :global(#news .card-image) {
+    inset: 0 0 140px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  :global(#news .card:has(.card-image)::after) {
+    display: none;
+  }
+
+  :global(#news .card:has(.card-image) h3) {
+    height: 140px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    background: #0B2B57;
+    font-size: 22px;
+  }
+
+  :global(#news .card:not(:has(.card-image)) > h3) {
     padding: 20px;
     font-size: 22px;
   }
