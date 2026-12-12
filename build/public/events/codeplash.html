@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/favicon.png?v=4">
+<title>CodeSplash — CSSA, University of Kelaniya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --soft:#F7F9FC;
+    --tint:#E9EFF7;
+    --ink:#101828;
+    --body:#475467;
+    --muted:#667085;
+    --faint:#98A2B3;
+    --line:#E4E7EC;
+    --line-strong:#D0D5DD;
+    --blue:#0B2B57;
+    --radius:8px;
+  }
+  *{box-sizing:border-box}
+  body{
+    position:relative;
+    margin:0;
+    padding:0 24px;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%}
+
+  .landing{position:relative;max-width:1200px;margin:0 auto;background:var(--paper);color:var(--ink);font-family:inherit}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 48px;border-bottom:1px solid rgba(16,24,40,.045)}
+  .brand img{display:block;width:auto;height:44px}
+  .nav-links{display:flex;align-items:center;gap:36px;font-size:16px;font-weight:500;color:var(--body)}
+  .nav-links a{padding:4px 0}
+
+  .article{max-width:728px;margin:0 auto;padding-top:48px;padding-bottom:48px;text-align:left}
+  .article-header h1{margin:0 0 24px;color:var(--blue);font-size:60px;line-height:1.2;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+  .article-lead{margin:0 0 24px;color:var(--muted);font-size:18px;line-height:1.65}
+  .article-header > p:not(.article-lead){margin:0 0 24px;color:var(--body);font-size:18px;line-height:1.65}
+  .article-section{margin-top:48px}
+  .article-section h2{margin:0 0 16px;color:var(--ink);font-size:32px;line-height:1.15;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+  .article-section p,.article-section li{color:var(--body);font-size:18px;line-height:1.65}
+  .article-section p{margin:0 0 24px}
+  .article-section p:last-child{margin-bottom:0}
+  .article-section ul,.article-section ol{margin:0 0 24px;padding-left:24px}
+  .article-section li{margin:0 0 12px}
+  .article-section li:last-child{margin-bottom:0}
+  .article-section li strong{color:var(--ink);font-weight:600}
+  .article a{color:var(--blue)}
+  .article a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .card-link{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;text-decoration:none}
+  .card-link:hover{color:var(--muted)}
+  .article-figure{margin:32px 0}
+  .article-figure img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+  figcaption{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.55}
+  .article-figure figcaption a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+  .oc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:32px 0 24px;padding:0;list-style:none}
+  .oc-member{min-width:0;margin:0;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink)}
+  .oc-member img{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover;margin:0 0 16px;border-radius:var(--radius)}
+  .oc-name{display:block;margin-bottom:4px;color:var(--blue);font-size:18px;font-weight:600;line-height:1.3}
+  .oc-role{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+  .article-source{margin-top:48px;color:var(--muted);font-size:14px;line-height:1.55}
+  @media (max-width:600px){
+    .nav{padding-left:24px;padding-right:24px}
+    .article{padding-top:40px}
+    .article-header h1{font-size:44px}
+    .article-section{margin-top:40px}
+    .article-section h2{font-size:28px}
+    .oc-grid{grid-template-columns:1fr;gap:24px}
+  }
+</style>
+</head>
+<body>
+  <div class="landing">
+    <header class="nav">
+      <a class="brand" href="../index.html" aria-label="CSSA home"><img src="../assets/cssa-logo-navy.png" alt="CSSA"></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">Back to home</a>
+        <a href="../index.html#events">Events</a>
+      </nav>
+    </header>
+
+    <article class="article">
+      <header class="article-header">
+        <h1>CodeSplash</h1>
+        <p class="article-lead">Every great journey begins with a conversation.</p>
+        <p>CodeSplash 2026 is a national-level hackathon organized by the Computer Science Students' Association (CSSA), University of Kelaniya, bringing university and school talent together across Sri Lanka.</p>
+      </header>
+
+      <figure class="article-figure">
+        <img src="../assets/CodeSplash/og-card.png" alt="CodeSplash 2026 — National Level Hackathon by CSSA, University of Kelaniya" width="1200" height="630" loading="lazy" decoding="async">
+        <figcaption>Official CodeSplash 2026 promotional image. Source: <a href="https://codesplash.cssa.lk">codesplash.cssa.lk</a>.</figcaption>
+      </figure>
+
+      <section class="article-section" aria-labelledby="codesplash-about">
+        <h2 id="codesplash-about">What CodeSplash is</h2>
+        <p>CodeSplash brings young innovators, algorithmic problem solvers, and engineers together to build solutions that transcend technological barriers. The event connects university undergraduates and school students through competition, problem solving, and collaboration.</p>
+        <p>Participation is free for eligible students. The format is hybrid, with the final evaluation and grand finale at the University of Kelaniya.</p>
+        <p>The association's dedicated event site. Dates and programme are published there.</p>
+        <p><a class="card-link" href="https://codesplash.cssa.lk">Visit event site <span aria-hidden="true">↗</span></a></p>
+      </section>
+
+      <section class="article-section" aria-labelledby="codesplash-phases">
+        <h2 id="codesplash-phases">Who can take part</h2>
+        <ul>
+          <li><strong>Inter-university phase:</strong> university undergraduate teams across Sri Lanka, typically 3 to 5 members per team. Projects include scalable systems, software, cloud solutions, intelligent data systems, Web3, and smart automation.</li>
+          <li><strong>Inter-school phase:</strong> school students nationwide, typically 3 to 4 members per team, exploring algorithms, coding, mobile and web basics, creative problem solving, robotics, and technology for social impact.</li>
+          <li><strong>Agentic AI challenge:</strong> students and developers working on autonomous agents, multi-agent collaboration, LLM tooling, and AI workflows.</li>
+        </ul>
+      </section>
+
+      <section class="article-section" aria-labelledby="codesplash-journey">
+        <h2 id="codesplash-journey">Event journey</h2>
+        <ol>
+          <li>Registration opens for teams.</li>
+          <li>Support and awareness sessions cover rules, proposals, technical topics, and Q&amp;A.</li>
+          <li>Teams submit conceptual proposals, including problem statements, technical architecture, and novelty.</li>
+          <li>Review panels shortlist teams.</li>
+          <li>Shortlisted teams build prototypes with mentorship and technical feedback.</li>
+          <li>Teams present at the grand finale; winners receive recognition and prizes.</li>
+        </ol>
+      </section>
+
+      <section class="article-section" aria-labelledby="codesplash-support">
+        <h2 id="codesplash-support">Support sessions</h2>
+        <p>Awareness and briefing sessions guide participants through competition guidelines, proposal scoping, technical tools, and final presentation readiness. The official knowledge base notes live streaming and on-demand recordings for support sessions.</p>
+      </section>
+
+      <section class="article-section" aria-labelledby="codesplash-creators">
+        <h2 id="codesplash-creators">The creators</h2>
+        <p>The official event page lists the people shaping CodeSplash 2026.</p>
+        <ul class="oc-grid" role="list">
+          <li class="oc-member"><img src="../assets/CodeSplash/oc-naveen-jayathissa.webp" alt="Naveen Jayathissa" width="1283" height="1283" loading="lazy" decoding="async"><span class="oc-name">Naveen Jayathissa</span><span class="oc-role">CSSA President</span></li>
+          <li class="oc-member"><img src="../assets/CodeSplash/oc-thanuj-abeyrathne.webp" alt="Thanuj Abeyrathne" width="1283" height="1283" loading="lazy" decoding="async"><span class="oc-name">Thanuj Abeyrathne</span><span class="oc-role">CSSA Secretary</span></li>
+          <li class="oc-member"><img src="../assets/CodeSplash/oc-renuja-sathnidu.webp" alt="Renuja Sathnidu" width="1219" height="1219" loading="lazy" decoding="async"><span class="oc-name">Renuja Sathnidu</span><span class="oc-role">Co-chair</span></li>
+          <li class="oc-member"><img src="../assets/CodeSplash/oc-janishka-madushan.webp" alt="Janishka Madushan" width="1283" height="1283" loading="lazy" decoding="async"><span class="oc-name">Janishka Madushan</span><span class="oc-role">Deputy co-chair</span></li>
+          <li class="oc-member"><img src="../assets/CodeSplash/oc-vidmal-senanayake.webp" alt="Vidmal Senanayake" width="1283" height="1283" loading="lazy" decoding="async"><span class="oc-name">Vidmal Senanayake</span><span class="oc-role">Deputy co-chair</span></li>
+          <li class="oc-member"><img src="../assets/CodeSplash/oc-dulina-gunawardana.webp" alt="Dulina Gunawardana" width="1188" height="1188" loading="lazy" decoding="async"><span class="oc-name">Dulina Gunawardana</span><span class="oc-role">Delegates team lead</span></li>
+          <li class="oc-member"><img src="../assets/CodeSplash/oc-chathuni-fernando.webp" alt="Chathuni Fernando" width="1283" height="1283" loading="lazy" decoding="async"><span class="oc-name">Chathuni Fernando</span><span class="oc-role">Delegates team lead</span></li>
+        </ul>
+      </section>
+
+      <p class="article-source">Sources: <a href="https://codesplash.cssa.lk">official CodeSplash website</a>, <a href="https://codesplash.cssa.lk/llms-full.txt">event overview</a>, and <a href="https://codesplash.cssa.lk/llms.txt">registration details</a>.</p>
+    </article>
+  </div>
+</body>
+</html>
