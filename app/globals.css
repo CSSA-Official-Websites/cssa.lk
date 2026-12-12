@@ -356,8 +356,7 @@ section + section {
   border-right: 0;
 }
 
-.card-body p,
-.card-dialog p {
+.card-body p {
   max-width: 44ch;
   margin: 0 0 18px;
   font-size: 16px;
@@ -408,83 +407,6 @@ section + section {
   background: var(--blue);
   color: #fff;
   border-color: var(--blue);
-}
-
-.card-dialog {
-  padding: 32px;
-  border: none;
-  border-radius: var(--radius);
-  max-width: none;
-  width: calc(100vw - 48px);
-  height: calc(100vh - 48px);
-  overflow: auto;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 24px 70px rgba(8, 26, 51, .28);
-}
-
-.card-dialog::backdrop {
-  background: rgba(8, 26, 51, .45);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-}
-
-.card-dialog .card-top {
-  padding-right: 44px;
-}
-
-.card-dialog h3 {
-  max-width: 24ch;
-  font-size: 32px;
-}
-
-.card-dialog p {
-  max-width: 60ch;
-  font-size: 14.5px;
-  line-height: 1.65;
-}
-
-.dialog-close-wrap {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  margin: 0;
-}
-
-.dialog-close {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font: inherit;
-  font-size: 18px;
-  line-height: 1;
-  color: var(--muted);
-  background: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.dialog-close:hover {
-  color: var(--blue);
-  border-color: var(--blue);
-}
-
-html.dialog-open {
-  overflow: hidden;
-  scrollbar-gutter: stable;
-}
-
-html.dialog-open body {
-  position: fixed;
-  left: 0;
-  right: 0;
-  width: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
 }
 
 .footer {
