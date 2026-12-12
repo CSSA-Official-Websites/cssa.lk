@@ -4,4 +4,5 @@ export type EventItem = {
   href?: string;
   body?: string;
   ariaLabel?: string;
+  image?: { src: string; alt: string };
 };
