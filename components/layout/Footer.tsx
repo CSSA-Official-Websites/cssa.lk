@@ -30,7 +30,7 @@ export default function Footer() {
             <p>Sri Lanka</p>
           </div>
         </nav>
-        <img className="footer-wordmark" src="/assets/CSSA%20Blur.png" alt="CSSA" />
+        <img className="footer-wordmark" src="/assets/CSSA%20Blur.png" alt="CSSA" width={960} height={322} decoding="async" />
         <div className="footer-bottom">
           <p className="footer-copy">© 2026 Computer Science Students&apos; Association<br /><span>University of Kelaniya</span></p>
           <div className="footer-social">
