@@ -107,10 +107,33 @@
   :global(#events-track) {
     --event-card-w: calc(100vw - 32px);
     --event-card-gap: 16px;
-    --event-card-h: 280px;
+    --event-card-h: 400px;
   }
 
-  :global(#events .card > h3) {
+  :global(#events .card:has(.card-image)) {
+    background: #0B2B57;
+  }
+
+  :global(#events .card-image) {
+    inset: 0 0 140px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  :global(#events .card:has(.card-image)::after) {
+    display: none;
+  }
+
+  :global(#events .card:has(.card-image) > h3) {
+    height: 140px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    background: #0B2B57;
+    font-size: 22px;
+  }
+
+  :global(#events .card:not(:has(.card-image)) > h3) {
     padding: 20px;
     font-size: 22px;
   }
