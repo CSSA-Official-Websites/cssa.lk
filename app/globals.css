@@ -99,21 +99,24 @@ img {
   position: relative;
 }
 
-.mobile-menu summary {
-  display: inline-flex;
+.mobile-menu-button {
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
+  padding: 0;
   color: var(--blue);
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 8px;
   cursor: pointer;
-  list-style: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.mobile-menu summary::-webkit-details-marker {
-  display: none;
+.mobile-menu-button svg {
+  display: block;
 }
 
 .mobile-menu-links {
@@ -129,6 +132,10 @@ img {
   border: 1px solid var(--line);
   border-radius: 10px;
   box-shadow: 0 8px 24px rgba(8, 26, 51, .08);
+}
+
+.mobile-menu-links[hidden] {
+  display: none;
 }
 
 .mobile-menu-links a {
@@ -564,6 +571,23 @@ section + section {
 }
 
 @media (max-width: 600px) {
+  html,
+  body {
+    background: var(--paper);
+  }
+
+  body {
+    padding: 0;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  .landing {
+    max-width: none;
+  }
+
   .nav {
     gap: 12px;
     padding: 16px 20px;
