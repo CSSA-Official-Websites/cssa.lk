@@ -61,12 +61,18 @@ img {
 }
 
 .nav {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   padding: 26px 48px;
   border-bottom: 1px solid rgba(16, 24, 40, .045);
+}
+
+.nav.menu-open {
+  z-index: 101;
+  background: var(--paper);
 }
 
 .brand img {
@@ -111,8 +117,15 @@ img {
   border: 1px solid var(--line);
   border-radius: 8px;
   cursor: pointer;
+  opacity: .8;
+  transition: opacity .32s cubic-bezier(.4, 0, .6, 1), color .32s cubic-bezier(.4, 0, .6, 1);
   -webkit-appearance: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-menu-button:hover,
+.nav.menu-open .mobile-menu-button {
+  opacity: 1;
 }
 
 .mobile-menu-button svg {
@@ -125,35 +138,30 @@ img {
   z-index: 100;
   display: flex;
   flex-direction: column;
-  padding: 24px;
-  background: var(--paper);
-}
-
-.mobile-menu-close {
-  align-self: flex-end;
-  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  color: var(--blue);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  -webkit-appearance: none;
-  -webkit-tap-highlight-color: transparent;
+  padding: 80px 24px 24px;
+  background: var(--paper);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity .32s cubic-bezier(.4, 0, .6, 1) .08s, transform .32s cubic-bezier(.4, 0, .6, 1) .08s, visibility 0s linear .4s;
 }
 
-.mobile-menu-close svg {
-  display: block;
+.mobile-menu-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity .32s cubic-bezier(.4, 0, .6, 1) .08s, transform .32s cubic-bezier(.4, 0, .6, 1) .08s, visibility 0s;
 }
 
 .mobile-menu-links {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 8px;
-  margin-top: 56px;
+  text-align: center;
 }
 
 .mobile-menu-links a {
@@ -163,6 +171,7 @@ img {
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -.03em;
+  text-align: center;
 }
 
 .hero {
@@ -722,5 +731,17 @@ section + section {
 
   .footer-copy {
     grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-button,
+  .mobile-menu-panel,
+  .mobile-menu-panel.is-open {
+    transition: none;
+  }
+
+  .mobile-menu-panel {
+    transform: none;
   }
 }
