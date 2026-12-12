@@ -26,5 +26,10 @@ Each feature keeps its own data, types, components and behaviour controller toge
 - `bun run dev`
 - `bun run build`
 - `bun run typecheck`
+- `bun run lint`
 
 Static images live in `public/assets` and mirror the sketch paths.
+
+## GitHub Pages
+
+Pushes to `main` deploy the static Next.js export in `out/`. The site uses `https://cssa.lk`; `public/CNAME` contains `cssa.lk`.
