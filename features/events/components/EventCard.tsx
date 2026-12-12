@@ -1,22 +1,15 @@
-import DialogClose from '@/components/ui/DialogClose';
 import ExpandButton from '@/components/ui/ExpandButton';
 import type { EventItem } from '../types';
 
 export default function EventCard({ item }: { item: EventItem }) {
   return (
-    <article className="card" data-event-href={item.href}>
+    <article className="card">
       <ExpandButton
         label={item.ariaLabel ?? 'Expand card'}
-        hasPopup={Boolean(item.body)}
+        href={item.href ?? `/events/${item.id}`}
       />
+      {item.image && <img className="card-image" src={item.image.src} alt={item.image.alt} width={960} height={960} decoding="async" />}
       <h3>{item.title}</h3>
-      {item.body && (
-        <dialog className="card-dialog" aria-label={item.title}>
-          <DialogClose variant="icon" />
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
-        </dialog>
-      )}
     </article>
   );
 }
