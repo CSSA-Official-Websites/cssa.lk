@@ -16,10 +16,6 @@
   box-sizing: border-box;
 }
 
-html {
-  scrollbar-gutter: stable;
-}
-
 body {
   position: relative;
   margin: 0;
@@ -608,6 +604,10 @@ section + section {
 }
 
 @media (max-width: 600px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+
   html,
   body {
     background: var(--paper);
