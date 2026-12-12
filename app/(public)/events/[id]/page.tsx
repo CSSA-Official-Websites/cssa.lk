@@ -33,8 +33,8 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
             className={styles.image}
             src={item.image.src}
             alt={item.image.alt}
-            width={960}
-            height={960}
+            width={item.image.width}
+            height={item.image.height}
             decoding="async"
           />
         )}
