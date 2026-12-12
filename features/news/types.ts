@@ -9,7 +9,6 @@ export type NewsItem = {
   title: string;
   category: string;
   body: string;
-  closeGlyph: 'x' | '×';
   image?: {
     src: string;
     alt: string;
