@@ -1,9 +1,23 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const topOpen = useRef<SVGAnimateElement>(null);
+  const topClose = useRef<SVGAnimateElement>(null);
+  const bottomOpen = useRef<SVGAnimateElement>(null);
+  const bottomClose = useRef<SVGAnimateElement>(null);
+
+  useEffect(() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animations = [topOpen.current, topClose.current, bottomOpen.current, bottomClose.current];
+    animations.forEach((animation) => animation?.setAttribute('dur', reduce ? '0.01s' : '0.24s'));
+    const target = menuOpen
+      ? [topOpen.current, bottomOpen.current]
+      : [topClose.current, bottomClose.current];
+    target.forEach((animation) => animation?.beginElement());
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -25,7 +39,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="nav">
+      <header className={`nav${menuOpen ? ' menu-open' : ''}`}>
         <a className="brand" href="/" aria-label="CSSA home" onClick={closeMenu}>
           <img src="/assets/cssa-logo-navy.png" alt="CSSA" />
         </a>
@@ -39,35 +53,92 @@ export default function Header() {
           <button
             type="button"
             className="mobile-menu-button"
-            aria-label="Menu"
+            aria-label={menuOpen ? 'Close menu' : 'Menu'}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(true)}
+            onClick={() => setMenuOpen((open) => !open)}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="17" x2="20" y2="17" />
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <polyline
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                points="2 12, 16 12"
+              >
+                <animate
+                  ref={bottomOpen}
+                  attributeName="points"
+                  keyTimes="0;0.5;1"
+                  dur="0.24s"
+                  begin="indefinite"
+                  fill="freeze"
+                  calcMode="spline"
+                  keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1"
+                  values="2 12, 16 12;2 9, 16 9;3.5 15, 15 3.5"
+                />
+                <animate
+                  ref={bottomClose}
+                  attributeName="points"
+                  keyTimes="0;0.5;1"
+                  dur="0.24s"
+                  begin="indefinite"
+                  fill="freeze"
+                  calcMode="spline"
+                  keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1"
+                  values="3.5 15, 15 3.5;2 9, 16 9;2 12, 16 12"
+                />
+              </polyline>
+              <polyline
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                points="2 5, 16 5"
+              >
+                <animate
+                  ref={topOpen}
+                  attributeName="points"
+                  keyTimes="0;0.5;1"
+                  dur="0.24s"
+                  begin="indefinite"
+                  fill="freeze"
+                  calcMode="spline"
+                  keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1"
+                  values="2 5, 16 5;2 9, 16 9;3.5 3.5, 15 15"
+                />
+                <animate
+                  ref={topClose}
+                  attributeName="points"
+                  keyTimes="0;0.5;1"
+                  dur="0.24s"
+                  begin="indefinite"
+                  fill="freeze"
+                  calcMode="spline"
+                  keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1"
+                  values="3.5 3.5, 15 15;2 9, 16 9;2 5, 16 5"
+                />
+              </polyline>
             </svg>
           </button>
         </div>
       </header>
 
-      {menuOpen && (
-        <div className="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
-          <button type="button" className="mobile-menu-close" aria-label="Close menu" onClick={closeMenu}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <line x1="5" y1="5" x2="19" y2="19" />
-              <line x1="19" y1="5" x2="5" y2="19" />
-            </svg>
-          </button>
-          <nav className="mobile-menu-links" aria-label="Mobile primary">
-            <a href="/events" onClick={closeMenu}>Events</a>
-            <a href="/community" onClick={closeMenu}>Community</a>
-            <a href="/news" onClick={closeMenu}>News</a>
-            <a href="#contact" onClick={closeMenu}>Contact</a>
-          </nav>
-        </div>
-      )}
+      <div
+        className={`mobile-menu-panel${menuOpen ? ' is-open' : ''}`}
+        role="dialog"
+        aria-modal={menuOpen}
+        aria-hidden={!menuOpen}
+        aria-label="Site menu"
+      >
+        <nav className="mobile-menu-links" aria-label="Mobile primary">
+          <a href="/events" onClick={closeMenu}>Events</a>
+          <a href="/community" onClick={closeMenu}>Community</a>
+          <a href="/news" onClick={closeMenu}>News</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
+        </nav>
+      </div>
     </>
   );
 }
