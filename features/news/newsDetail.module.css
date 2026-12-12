@@ -64,3 +64,21 @@
 .link:hover {
   text-decoration: underline;
 }
+
+@media (max-width: 600px) {
+  .detail {
+    padding: 48px 20px 80px;
+  }
+
+  .meta {
+    margin-top: 40px;
+  }
+
+  .title {
+    font-size: clamp(32px, 9vw, 40px);
+  }
+
+  .body {
+    font-size: 16px;
+  }
+}
