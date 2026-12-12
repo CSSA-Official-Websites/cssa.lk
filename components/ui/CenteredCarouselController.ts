@@ -59,7 +59,7 @@ export class CenteredCarouselController {
     const target = event.target as Element | null;
     const card = target?.closest?.('.card') as HTMLElement | null;
     if (!card || !this.track.contains(card) || card.classList.contains('current')) return;
-    if (target?.closest?.('.expand-btn') || target?.closest?.('.card-dialog')) return;
+    if (target?.closest?.('.expand-btn')) return;
 
     const index = this.cards.indexOf(card);
     if (index < 0) return;
@@ -100,7 +100,6 @@ export class CenteredCarouselController {
     this.placing = true;
     this.cards.forEach((card) => { card.style.transition = 'none'; });
     this.slide();
-    this.track.style.visibility = 'visible';
     requestAnimationFrame(() => requestAnimationFrame(() => {
       this.cards.forEach((card) => { card.style.transition = this.slideTransition; });
       this.track.classList.add('is-ready');
