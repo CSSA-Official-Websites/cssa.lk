@@ -1,10 +1,11 @@
 import type { EventItem } from '../types';
 
 export const eventItems: EventItem[] = [
-  { id: 'codesplash', title: 'CodeSplash', href: 'events/codeplash.html', ariaLabel: 'Open CodeSplash event page' },
+  { id: 'codesplash', title: 'CodeSplash', href: '/events/codeplash.html', ariaLabel: 'Open CodeSplash event page' },
   {
     id: 'algoryidma',
     title: 'ALGORIDMA / ALGO රිද්ම',
+    image: { src: '/assets/Algo/001.jpg', alt: 'ALGORIDMA / ALGO රිද්ම' },
     body: 'ALGO රිද්ම is a musical event organized by computer science students, providing a platform to showcase talents, creativity, and expression beyond coding.',
   },
   {
@@ -30,6 +31,7 @@ export const eventItems: EventItem[] = [
   {
     id: 'sahurda-piyapath',
     title: 'Sahurda Piyapath / සහෘද පියාපත්',
+    image: { src: '/assets/Sahurda%20Piyapath/001.jpg', alt: 'Sahurda Piyapath' },
     body: 'Sahurda Piyapath / සහෘද පියාපත් is a non-profit educational initiative supporting O/L students in rural communities with educational support and guidance.',
   },
   {
