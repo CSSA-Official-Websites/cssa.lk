@@ -1,11 +1,17 @@
 import type { EventItem } from '../types';
 
 export const eventItems: EventItem[] = [
-  { id: 'codesplash', title: 'CodeSplash', href: '/events/codeplash.html', ariaLabel: 'Open CodeSplash event page' },
+  {
+    id: 'codesplash',
+    title: 'CodeSplash',
+    href: '/events/codeplash.html',
+    ariaLabel: 'Open CodeSplash event page',
+    image: { src: '/assets/CodeSplash/CS.jpg', alt: 'CodeSplash', width: 1280, height: 720 },
+  },
   {
     id: 'algoryidma',
     title: 'ALGORIDMA / ALGO රිද්ම',
-    image: { src: '/assets/Algo/001.jpg', alt: 'ALGORIDMA / ALGO රිද්ම' },
+    image: { src: '/assets/Algo/001.jpg', alt: 'ALGORIDMA / ALGO රිද්ම', width: 960, height: 960 },
     body: 'ALGO රිද්ම is a musical event organized by computer science students, providing a platform to showcase talents, creativity, and expression beyond coding.',
   },
   {
@@ -31,7 +37,7 @@ export const eventItems: EventItem[] = [
   {
     id: 'sahurda-piyapath',
     title: 'Sahurda Piyapath / සහෘද පියාපත්',
-    image: { src: '/assets/Sahurda%20Piyapath/001.jpg', alt: 'Sahurda Piyapath' },
+    image: { src: '/assets/Sahurda%20Piyapath/001.jpg', alt: 'Sahurda Piyapath', width: 960, height: 960 },
     body: 'Sahurda Piyapath / සහෘද පියාපත් is a non-profit educational initiative supporting O/L students in rural communities with educational support and guidance.',
   },
   {
