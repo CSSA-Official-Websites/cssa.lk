@@ -96,6 +96,46 @@ img {
 
 .mobile-menu {
   display: none;
+  position: relative;
+}
+
+.mobile-menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--blue);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu-links {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 164px;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(8, 26, 51, .08);
+}
+
+.mobile-menu-links a {
+  padding: 8px 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--body);
 }
 
 .hero {
@@ -521,4 +561,117 @@ section + section {
   display: block;
   width: 17px;
   height: 17px;
+}
+
+@media (max-width: 600px) {
+  .nav {
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .brand img {
+    height: 36px;
+  }
+
+  .nav-links,
+  .nav-contact {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .hero {
+    min-height: calc(100svh - 69px);
+    padding: 0 20px 24px;
+  }
+
+  .hero-copy {
+    padding-top: 32px;
+  }
+
+  .hero h1 {
+    max-width: 14ch;
+    font-size: clamp(36px, 10vw, 44px);
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+  }
+
+  .about,
+  .latest,
+  .events,
+  .activities {
+    min-height: 0;
+    padding: 64px 20px;
+  }
+
+  .statement {
+    max-width: 18ch;
+    font-size: clamp(32px, 9vw, 40px);
+  }
+
+  .about-note {
+    font-size: 16px;
+  }
+
+  .section-head {
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(30px, 8vw, 36px);
+  }
+
+  .carousel-arrows {
+    position: static;
+    gap: 4px;
+  }
+
+  .carousel-arrows button {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  .expand-btn {
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .footer {
+    padding: 0 20px;
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+    padding: 40px 0 48px;
+  }
+
+  .footer-wordmark {
+    margin-bottom: 40px;
+  }
+
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px 0 24px;
+  }
+
+  .footer-copy {
+    grid-column: 1;
+  }
 }
