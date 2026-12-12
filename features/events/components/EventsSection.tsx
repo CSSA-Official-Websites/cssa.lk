@@ -4,7 +4,6 @@ import { useRef } from 'react';
 import SectionHead from '@/components/sections/SectionHead';
 import { useCenteredCarousel } from '@/components/ui/useCenteredCarousel';
 import { eventItems } from '../data/eventItems';
-import { useEventDialogs } from '../hooks/useEventDialogs';
 import EventCard from './EventCard';
 import '../events.module.css';
 
@@ -16,7 +15,6 @@ export default function EventsSection() {
     lockMs: 2000,
     slideMs: '2s',
   });
-  useEventDialogs(sectionRef);
 
   return (
     <section className="events" id="events" ref={sectionRef}>
