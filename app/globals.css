@@ -636,6 +636,11 @@ section + section {
     padding: 64px 20px;
   }
 
+  .latest,
+  .activities {
+    background: var(--paper);
+  }
+
   .statement {
     max-width: 18ch;
     font-size: clamp(32px, 9vw, 40px);
