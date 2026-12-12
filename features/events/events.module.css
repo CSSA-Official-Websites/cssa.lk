@@ -103,4 +103,17 @@
   }
 }
 
+@media (max-width: 600px) {
+  :global(#events-track) {
+    --event-card-w: calc(100vw - 32px);
+    --event-card-gap: 16px;
+    --event-card-h: 280px;
+  }
+
+  :global(#events .card > h3) {
+    padding: 20px;
+    font-size: 22px;
+  }
+}
+
 
