@@ -41,3 +41,18 @@
   font-size: 18px;
   line-height: 1.7;
 }
+
+@media (max-width: 600px) {
+  .detail {
+    padding: 48px 20px 80px;
+  }
+
+  .title {
+    margin-top: 40px;
+    font-size: clamp(32px, 9vw, 40px);
+  }
+
+  .body {
+    font-size: 16px;
+  }
+}
