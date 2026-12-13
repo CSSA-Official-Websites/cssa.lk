@@ -7,7 +7,6 @@ export type NewsLink = {
 export type NewsGalleryItem = {
   src: string;
   alt: string;
-  caption: string;
 };
 
 export type NewsItem = {
@@ -15,7 +14,6 @@ export type NewsItem = {
   title: string;
   category: string;
   body: string;
-  description?: string[];
   image?: {
     src: string;
     alt: string;
