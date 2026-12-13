@@ -20,6 +20,12 @@ function NewsGallery({ title, images }: { title: string; images: { src: string; 
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const imgs = galleryRef.current?.querySelectorAll('img');
+    if (imgs && Array.from(imgs).some((img) => img.complete && img.naturalWidth > 0)) setLoaded(true);
+  }, []);
 
   useEffect(() => {
     if (paused || images.length < 2) return;
@@ -30,6 +36,7 @@ function NewsGallery({ title, images }: { title: string; images: { src: string; 
 
   return (
     <div
+      ref={galleryRef}
       className={`${styles.gallery} ${loaded ? styles.galleryLoaded : ''}`}
       aria-label={`${title} image gallery`}
       onMouseEnter={() => setPaused(true)}
@@ -48,6 +55,7 @@ function NewsGallery({ title, images }: { title: string; images: { src: string; 
           loading="lazy"
           decoding="async"
           onLoad={() => setLoaded(true)}
+          onError={() => setLoaded(true)}
         />
       ))}
     </div>
