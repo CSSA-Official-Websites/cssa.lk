@@ -5,10 +5,10 @@ export default function Footer() {
         <nav className="footer-links" aria-label="Footer">
           <div className="footer-col">
             <h4>Explore</h4>
-            <a href="#about">About</a>
-            <a href="#activities">Activities</a>
-            <a href="#events">Events</a>
-            <a href="#news">News</a>
+            <a href="/#about">About</a>
+            <a href="/#activities">Activities</a>
+            <a href="/#events">Events</a>
+            <a href="/#news">News</a>
           </div>
           <div className="footer-col">
             <h4>Official</h4>
