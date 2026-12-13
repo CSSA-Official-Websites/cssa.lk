@@ -13,6 +13,7 @@ export const newsItems: NewsItem[] = [
     title: 'The event site is live.',
     category: 'CodeSplash',
     body: "Visit the dedicated CodeSplash site for the event's official information.",
+    image: { src: '/assets/CodeSplash/og-card.jpg', alt: 'CodeSplash' },
     link: { label: 'codesplash.cssa.lk', href: 'https://codesplash.cssa.lk', arrow: '↗' },
   },
   {
