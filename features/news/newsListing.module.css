@@ -1,0 +1,256 @@
+.hero {
+  padding: 64px 48px 32px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.hero h1 {
+  max-width: 12ch;
+  margin: 0;
+  color: #071D3B;
+  font-size: 67px;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -.04em;
+}
+
+.search {
+  padding: 0 48px 32px;
+  background: var(--paper);
+}
+
+.searchInner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.searchLabel {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.searchField {
+  position: relative;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.searchField input {
+  width: 100%;
+  height: 56px;
+  padding: 0 56px 0 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.searchField input::placeholder {
+  color: var(--faint);
+}
+
+.searchField input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(11, 43, 87, .08);
+  outline: none;
+}
+
+.clearSearch {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--muted);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.clearSearch:hover {
+  color: var(--blue);
+}
+
+.searchMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.searchMeta p {
+  margin: 0;
+}
+
+.list {
+  padding: 32px 48px 96px;
+  background: var(--soft);
+}
+
+.listInner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, .05);
+}
+
+.card:last-child {
+  margin-bottom: 0;
+}
+
+.card h2 {
+  max-width: 24ch;
+  margin: 0;
+  color: #071D3B;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.gallery {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #E9EFF7;
+}
+
+.gallery::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .65) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: news-gallery-skeleton 1.4s ease-in-out infinite;
+}
+
+.galleryLoaded::before {
+  display: none;
+}
+
+@keyframes news-gallery-skeleton {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.gallery img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+
+.gallery img.slideActive {
+  opacity: 1;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cardLink:hover {
+  color: var(--muted);
+}
+
+.emptyState {
+  padding: 64px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  text-align: center;
+}
+
+.emptyState h2 {
+  margin: 0 0 12px;
+  color: #071D3B;
+  font-size: 32px;
+}
+
+.emptyState p {
+  margin: 0;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    padding: 48px 24px 32px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .search {
+    padding: 0 24px 32px;
+  }
+
+  .list {
+    padding: 32px 24px 72px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery img {
+    transition: none;
+  }
+
+  .gallery::before {
+    animation: none;
+  }
+}

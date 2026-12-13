@@ -4,6 +4,11 @@ export type NewsLink = {
   arrow: '↗' | '→';
 };
 
+export type NewsGalleryItem = {
+  src: string;
+  alt: string;
+};
+
 export type NewsItem = {
   id: string;
   title: string;
@@ -13,5 +18,6 @@ export type NewsItem = {
     src: string;
     alt: string;
   };
+  gallery?: NewsGalleryItem[];
   link?: NewsLink;
 };
