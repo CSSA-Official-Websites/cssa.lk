@@ -160,7 +160,7 @@
   :global(#news-track) {
     --news-card-w: calc(100vw - 32px);
     --news-card-gap: 16px;
-    --news-card-h: calc((100vw - 32px) * 9 / 16);
+    --news-card-h: calc((100vw - 32px) * 5 / 8);
   }
 
   :global(#news .card:has(.card-image) h3) {
