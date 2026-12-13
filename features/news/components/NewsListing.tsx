@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { newsItems } from '../data/newsItems';
 import styles from '../newsListing.module.css';
@@ -13,9 +13,46 @@ const getSearchableText = (item: (typeof newsItems)[number]) =>
     item.title,
     item.category,
     item.body,
-    ...(item.description ?? []),
-    ...(item.gallery?.map((image) => `${image.alt} ${image.caption}`) ?? []),
+    ...(item.gallery?.map((image) => image.alt) ?? []),
   ].join(' '));
+
+function NewsGallery({ title, images }: { title: string; images: { src: string; alt: string }[] }) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (paused || images.length < 2) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => setActive((i) => (i + 1) % images.length), 3500);
+    return () => clearInterval(id);
+  }, [paused, images.length]);
+
+  return (
+    <div
+      className={`${styles.gallery} ${loaded ? styles.galleryLoaded : ''}`}
+      aria-label={`${title} image gallery`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      {images.map((image, index) => (
+        <img
+          key={image.src}
+          className={index === active ? styles.slideActive : undefined}
+          src={image.src}
+          alt={image.alt}
+          width={1200}
+          height={800}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+        />
+      ))}
+    </div>
+  );
+}
 
 export default function NewsListing() {
   const [query, setQuery] = useState('');
@@ -37,11 +74,7 @@ export default function NewsListing() {
   return (
     <main>
       <section className={styles.hero} aria-labelledby="news-heading">
-        <h1 id="news-heading">News from CSSA</h1>
-        <p>
-          Updates, announcements, and stories from the Computer Science
-          Students&apos; Association at the University of Kelaniya.
-        </p>
+        <h1 id="news-heading">Latest from CSSA</h1>
       </section>
 
       <section className={styles.search} aria-label="Search CSSA news">
@@ -55,7 +88,7 @@ export default function NewsListing() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.5"
               strokeLinecap="round"
               aria-hidden="true"
             >
@@ -66,7 +99,7 @@ export default function NewsListing() {
               ref={searchRef}
               id="news-search"
               type="search"
-              placeholder="Search by title, category, or description"
+              placeholder="Search news"
               autoComplete="off"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -86,7 +119,6 @@ export default function NewsListing() {
               {visibleItems.length}{' '}
               {visibleItems.length === 1 ? 'news article' : 'news articles'}
             </p>
-            <p>Search all CSSA news</p>
           </div>
         </div>
       </section>
@@ -95,39 +127,9 @@ export default function NewsListing() {
         <div className={styles.listInner}>
           {visibleItems.map((item) => (
             <article className={styles.card} key={item.id}>
-              <div>
-                <div className={styles.cardHeader}>
-                  <h2>{item.title}</h2>
-                  <span className={styles.category}>{item.category}</span>
-                </div>
-                <p className={styles.summary}>{item.body}</p>
-              </div>
+              <h2>{item.title}</h2>
 
-              {item.description && (
-                <div className={styles.description}>
-                  {item.description.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-              )}
-
-              {item.gallery && (
-                <div className={styles.gallery} aria-label={`${item.title} image gallery`}>
-                  {item.gallery.map((image) => (
-                    <figure key={image.src}>
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        width={1200}
-                        height={800}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <figcaption>{image.caption}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              )}
+              {item.gallery && <NewsGallery title={item.title} images={item.gallery} />}
 
               {item.link &&
                 (item.link.href.startsWith('http') ? (
