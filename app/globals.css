@@ -552,8 +552,6 @@ section + section {
   margin: 0 0 5px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: .07em;
-  text-transform: uppercase;
   color: var(--faint);
 }
 
