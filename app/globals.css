@@ -73,6 +73,7 @@ img {
 
 .nav.menu-open {
   z-index: 101;
+  justify-content: flex-end;
 }
 
 .nav.menu-open .brand {
