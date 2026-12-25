@@ -33,8 +33,9 @@ export default function Header() {
           <a href="/events">Events</a>
           <a href="/community">Community</a>
           <a href="/news">News</a>
+          <a href="/store">Store</a>
         </nav>
-        <a className="nav-contact" href="#contact">Contact ↗</a>
+        <a className="nav-contact" href="#contact">Contact</a>
         <div className="mobile-menu">
           <button
             type="button"
@@ -63,6 +64,7 @@ export default function Header() {
           <a href="/events" onClick={closeMenu}>Events</a>
           <a href="/community" onClick={closeMenu}>Community</a>
           <a href="/news" onClick={closeMenu}>News</a>
+          <a href="/store" onClick={closeMenu}>Store</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
         </nav>
       </div>
