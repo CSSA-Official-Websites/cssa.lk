@@ -1,0 +1,384 @@
+/* CSSA Store — quiet navy chrome, product photography as the moment */
+
+.catalogPage,
+.productPage {
+  padding: 64px 48px 96px;
+  background: var(--paper);
+}
+
+.catalogHero {
+  max-width: 1120px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.catalogTitle {
+  margin: 0;
+  color: #071D3B;
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+}
+
+.catalogSub {
+  max-width: 48ch;
+  margin: 16px auto 0;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.productTile {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  transition: border-color 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.productTile:hover {
+  border-color: #071D3B;
+}
+
+.tileMedia {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.tileMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tileBody {
+  padding: 28px 32px 32px;
+}
+
+.tileBody h2 {
+  margin: 0 0 8px;
+  color: #071D3B;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.tileBody p {
+  margin: 0 0 20px;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.tileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.arrowIcon {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.productTile:hover .arrowIcon,
+.productTile:focus-visible .arrowIcon {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.catalogNote {
+  max-width: 680px;
+  margin: 80px auto 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.catalogNote h2 {
+  margin: 0 0 12px;
+  color: #071D3B;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.catalogNote p {
+  margin: 0 0 20px;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.textAction {
+  color: var(--blue);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.textAction:hover {
+  color: #071D3B;
+}
+
+/* Product detail */
+
+.productHeader {
+  max-width: 1120px;
+  margin: 0 auto 32px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.backLink:hover {
+  color: #071D3B;
+}
+
+.backIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.productHeader h1 {
+  margin: 0 0 8px;
+  color: #071D3B;
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+}
+
+.lead {
+  margin: 0;
+  color: var(--body);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 64px;
+  align-items: start;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mainMedia {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.mainMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbs {
+  display: flex;
+  gap: 12px;
+}
+
+.thumb {
+  width: 72px;
+  height: 90px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  cursor: pointer;
+  transition: border-color 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.thumbActive {
+  border: 2px solid #071D3B;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details {
+  padding-top: 8px;
+}
+
+.price {
+  margin: 0 0 24px;
+  color: #071D3B;
+  font-size: 28px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.description {
+  margin: 0 0 32px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.option {
+  margin-bottom: 24px;
+}
+
+.optionLabel {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.size {
+  min-width: 56px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms cubic-bezier(.22, 1, .36, 1), background-color 160ms cubic-bezier(.22, 1, .36, 1), color 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.size:hover {
+  border-color: #071D3B;
+}
+
+.sizeActive {
+  border-color: #071D3B;
+  background: #071D3B;
+  color: #fff;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  border-radius: 8px;
+  background: #071D3B;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  transition: background-color 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.action:hover {
+  background: var(--blue);
+}
+
+.fulfilment {
+  margin: 16px 0 0;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 800px) {
+  .catalogPage,
+  .productPage {
+    padding: 40px 24px 72px;
+  }
+
+  .catalogHero,
+  .productHeader {
+    margin-bottom: 36px;
+  }
+
+  .catalogTitle,
+  .productHeader h1 {
+    font-size: 40px;
+  }
+
+  .catalogGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .catalogTitle,
+  .productHeader h1 {
+    font-size: 36px;
+  }
+
+  .catalogNote {
+    margin-top: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrowIcon,
+  .productTile,
+  .thumb,
+  .size,
+  .action {
+    transition: none;
+  }
+
+  .arrowIcon {
+    transform: none;
+  }
+}
