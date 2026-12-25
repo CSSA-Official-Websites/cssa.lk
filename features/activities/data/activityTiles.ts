@@ -7,9 +7,9 @@ export const activityTiles: ActivityTileData[] = [
     description: 'Coding competitions and hackathons.',
     featured: true,
     images: [
-      { src: '/assets/CodeSplash/CS.jpg', alt: 'CodeSplash hackathon', width: 1280, height: 720 },
-      { src: '/assets/CodeSplash/001.jpg', alt: 'CodeSplash participants on stage', width: 2048, height: 1365 },
-      { src: '/assets/CodeSplash/og-card.jpg', alt: 'CodeSplash promotional artwork', width: 1200, height: 630 },
+      { src: '/assets/CodeSplash/codesplash-cover.webp', alt: 'CodeSplash hackathon', width: 1280, height: 720 },
+      { src: '/assets/CodeSplash/codesplash-01.webp', alt: 'CodeSplash participants on stage', width: 2048, height: 1365 },
+      { src: '/assets/CodeSplash/codesplash-card.webp', alt: 'CodeSplash promotional artwork', width: 1200, height: 630 },
     ],
   },
   {
@@ -17,9 +17,9 @@ export const activityTiles: ActivityTileData[] = [
     title: 'Tech talks & seminars',
     description: 'Expert talks and seminars.',
     images: [
-      { src: '/assets/Navigator/WhatsApp%20Image%202026-12-13%20at%202.45.44%20PM.jpeg', alt: 'Navigator 3.0 panel discussion', width: 2048, height: 1365 },
-      { src: '/assets/Navigator/WhatsApp%20Image%202026-12-13%20at%202.45.43%20PM.jpeg', alt: 'Navigator 3.0 auditorium audience', width: 1600, height: 1066 },
-      { src: '/assets/Accelerator/WhatsApp%20Image%202026-12-13%20at%203.17.10%20PM%20(2).jpeg', alt: 'ACCELERATOR panel speakers', width: 2048, height: 1365 },
+      { src: '/assets/Navigator/navigator-panel.webp', alt: 'Navigator 3.0 panel discussion', width: 2048, height: 1365 },
+      { src: '/assets/Navigator/navigator-audience.webp', alt: 'Navigator 3.0 auditorium audience', width: 1600, height: 1066 },
+      { src: '/assets/Accelerator/accelerator-panel.webp', alt: 'ACCELERATOR panel speakers', width: 2048, height: 1365 },
     ],
   },
   {
@@ -27,9 +27,9 @@ export const activityTiles: ActivityTileData[] = [
     title: 'Hands-on workshops',
     description: 'Practical technical sessions.',
     images: [
-      { src: '/assets/CodeSplash/006.jpg', alt: 'Student presenting a technical project', width: 2048, height: 1365 },
-      { src: '/assets/CodeSplash/005.jpg', alt: 'Student presenting a decision support system', width: 2048, height: 1365 },
-      { src: '/assets/Navigator/WhatsApp%20Image%202026-12-13%20at%202.45.47%20PM.jpeg', alt: 'Session participants on stage', width: 1600, height: 1066 },
+      { src: '/assets/CodeSplash/codesplash-06.webp', alt: 'Student presenting a technical project', width: 2048, height: 1365 },
+      { src: '/assets/CodeSplash/codesplash-05.webp', alt: 'Student presenting a decision support system', width: 2048, height: 1365 },
+      { src: '/assets/Navigator/navigator-stage.webp', alt: 'Session participants on stage', width: 1600, height: 1066 },
     ],
   },
   {
@@ -37,9 +37,9 @@ export const activityTiles: ActivityTileData[] = [
     title: 'Industry & careers',
     description: 'Panels, career sessions, and networking.',
     images: [
-      { src: '/assets/Accelerator/WhatsApp%20Image%202026-12-13%20at%203.17.10%20PM.jpeg', alt: 'ACCELERATOR group photo', width: 2048, height: 1365 },
-      { src: '/assets/Accelerator/WhatsApp%20Image%202026-12-13%20at%203.17.10%20PM%20(1).jpeg', alt: 'ACCELERATOR speaker at podium', width: 2048, height: 1365 },
-      { src: '/assets/Navigator/WhatsApp%20Image%202026-12-13%20at%202.45.44%20PM.jpeg', alt: 'Industry panel discussion', width: 2048, height: 1365 },
+      { src: '/assets/Accelerator/accelerator-group.webp', alt: 'ACCELERATOR group photo', width: 2048, height: 1365 },
+      { src: '/assets/Accelerator/accelerator-speaker.webp', alt: 'ACCELERATOR speaker at podium', width: 2048, height: 1365 },
+      { src: '/assets/Navigator/navigator-panel.webp', alt: 'Industry panel discussion', width: 2048, height: 1365 },
     ],
   },
   {
@@ -47,9 +47,9 @@ export const activityTiles: ActivityTileData[] = [
     title: 'Culture & sport',
     description: 'Musical events and sports.',
     images: [
-      { src: '/assets/Algo/003.jpg', alt: 'Kandyan dancers performing', width: 2048, height: 1365 },
-      { src: '/assets/Cricket/WhatsApp%20Image%202026-12-13%20at%202.52.46%20PM.jpeg', alt: 'Cricket Fiesta players celebrating', width: 1600, height: 1066 },
-      { src: '/assets/Cricket/WhatsApp%20Image%202026-12-13%20at%202.52.44%20PM%20(2).jpeg', alt: 'Cricket Fiesta group photo', width: 1600, height: 1066 },
+      { src: '/assets/Algo/algoridma-cover.webp', alt: 'Kandyan dancers performing', width: 2048, height: 1365 },
+      { src: '/assets/Cricket/cricket-celebration.webp', alt: 'Cricket Fiesta players celebrating', width: 1600, height: 1066 },
+      { src: '/assets/Cricket/cricket-group.webp', alt: 'Cricket Fiesta group photo', width: 1600, height: 1066 },
     ],
   },
   {
@@ -57,9 +57,9 @@ export const activityTiles: ActivityTileData[] = [
     title: 'Outreach',
     description: 'School education and non-profit initiatives.',
     images: [
-      { src: '/assets/Sahurda%20Piyapath/002.jpg', alt: 'Students learning in a classroom', width: 2048, height: 1536 },
-      { src: '/assets/Sahurda%20Piyapath/003.jpg', alt: 'Outreach group photo outdoors', width: 2048, height: 1536 },
-      { src: '/assets/Sahurda%20Piyapath/001.jpg', alt: 'Sahurda Piyapath artwork', width: 960, height: 960 },
+      { src: '/assets/Sahurda/sahurda-classroom.webp', alt: 'Students learning in a classroom', width: 2048, height: 1536 },
+      { src: '/assets/Sahurda/sahurda-outreach.webp', alt: 'Outreach group photo outdoors', width: 2048, height: 1536 },
+      { src: '/assets/Sahurda/sahurda-artwork.webp', alt: 'Sahurda Piyapath artwork', width: 960, height: 960 },
     ],
   },
 ];
