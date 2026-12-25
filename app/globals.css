@@ -27,7 +27,7 @@ body {
     radial-gradient(45% 45% at 88% 85%, rgba(59, 130, 246, .035), transparent 70%),
     #FFFFFF;
   color: var(--ink);
-  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-plus-jakarta), "Segoe UI", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -83,7 +83,7 @@ img {
 .brand img {
   display: block;
   width: auto;
-  height: 44px;
+  height: 48px;
 }
 
 .nav-links {
@@ -573,6 +573,10 @@ section + section {
   color: var(--muted);
 }
 
+.footer-wordmark-picture {
+  display: block;
+}
+
 .footer-wordmark {
   display: block;
   width: 100%;
@@ -586,28 +590,39 @@ section + section {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 24px;
-  padding: 24px 0 28px;
+  padding: 40px 0 40px;
   border-top: 1px solid var(--line);
+}
+
+.footer-end {
+  text-align: center;
+}
+
+.footer-tagline {
+  margin: 0 0 8px;
+  color: #071D3B;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .footer-copy {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 11px;
   line-height: 1.5;
-  text-align: center;
   color: var(--muted);
-  grid-column: 2;
-}
-
-.footer-copy span {
-  color: var(--ink);
-  font-weight: 500;
 }
 
 .footer-social {
   display: flex;
   gap: 8px;
-  grid-column: 3;
+  justify-self: start;
+}
+
+.footer-bottom-spacer {
   justify-self: end;
 }
 
@@ -662,7 +677,7 @@ section + section {
   }
 
   .brand img {
-    height: 36px;
+    height: 40px;
   }
 
   .nav-links,
@@ -759,11 +774,16 @@ section + section {
   .footer-bottom {
     grid-template-columns: 1fr;
     gap: 16px;
-    padding: 20px 0 24px;
+    padding: 32px 0 32px;
+    text-align: center;
   }
 
-  .footer-copy {
-    grid-column: 1;
+  .footer-social {
+    justify-self: center;
+  }
+
+  .footer-bottom-spacer {
+    display: none;
   }
 }
 

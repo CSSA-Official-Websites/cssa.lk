@@ -32,7 +32,7 @@ export default function StoreProduct({ item }: { item: StoreItem }) {
       <div className={styles.layout}>
         <div className={styles.gallery}>
           <div className={styles.mainMedia}>
-            <img src={images[activeImage].src} alt={images[activeImage].alt} width={896} height={1200} />
+            <img src={images[activeImage].src} alt={images[activeImage].alt} width={896} height={1200} decoding="async" />
           </div>
           <div className={styles.thumbs} role="tablist" aria-label="Product views">
             {images.map((image, index) => (
@@ -45,7 +45,7 @@ export default function StoreProduct({ item }: { item: StoreItem }) {
                 className={`${styles.thumb}${activeImage === index ? ' ' + styles.thumbActive : ''}`}
                 onClick={() => setActiveImage(index)}
               >
-                <img src={image.src} alt="" width={896} height={1200} />
+                <img src={image.src} alt="" width={896} height={1200} loading="lazy" decoding="async" />
               </button>
             ))}
           </div>

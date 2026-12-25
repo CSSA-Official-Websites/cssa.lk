@@ -43,11 +43,14 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--paper);
+  color: inherit;
+  text-decoration: none;
   transition: border-color 160ms cubic-bezier(.22, 1, .36, 1);
 }
 
-.productTile:hover {
-  border-color: #071D3B;
+.productTile:hover,
+.productTile:focus-visible {
+  border-color: rgba(7, 29, 59, 0.28);
 }
 
 .tileMedia {
@@ -61,6 +64,13 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 400ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (hover: hover) {
+  .productTile:hover .tileMedia img {
+    transform: scale(1.03);
+  }
 }
 
 .tileBody {
@@ -379,6 +389,7 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .arrowIcon,
   .productTile,
+  .tileMedia img,
   .thumb,
   .size,
   .action {
@@ -386,6 +397,10 @@ button:focus-visible {
   }
 
   .arrowIcon {
+    transform: none;
+  }
+
+  .productTile:hover .tileMedia img {
     transform: none;
   }
 }
