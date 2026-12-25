@@ -106,6 +106,13 @@
   transform: translateX(0);
 }
 
+@media (hover: none) {
+  .arrowIcon {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .catalogNote {
   max-width: 680px;
   margin: 80px auto 0;
