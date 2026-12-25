@@ -9,7 +9,7 @@ export default function EventCard({ item }: { item: EventItem }) {
         href={item.href ?? `/events/${item.id}`}
       />
       <div className="card-skeleton" aria-hidden="true" />
-      {item.image && <img className="card-image" src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} decoding="async" />}
+      {item.image && <img className="card-image" src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" />}
       <h3>{item.title}</h3>
     </article>
   );

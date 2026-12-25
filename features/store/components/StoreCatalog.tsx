@@ -14,7 +14,7 @@ export default function StoreCatalog() {
         {storeItems.map((item) => (
           <Link key={item.slug} href={`/store/${item.slug}`} prefetch={false} className={styles.productTile}>
             <div className={styles.tileMedia}>
-              <img src={item.image} alt={item.alt} width={896} height={1200} />
+              <img src={item.image} alt={item.alt} width={896} height={1200} decoding="async" />
             </div>
             <div className={styles.tileBody}>
               <h2>{item.name}</h2>
